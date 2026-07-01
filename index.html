@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christopher Jon Ponciano — Operations Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B222C;
+    --paper:#EDEEE9;
+    --card:#FFFFFF;
+    --steel:#5B6670;
+    --signal:#E8622C;
+    --signal-dim:#F4D9CC;
+    --line:#D6D8D0;
+    --ok:#3C7A5D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  h1,h2,h3{font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.02em;}
+  a{color:inherit;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- HEADER / MANIFEST ---------- */
+  header.manifest{
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding-bottom:56px;
+  }
+  .manifest-top{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid rgba(237,238,233,0.18);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:#9AA3AC;
+  }
+  .badge-seal{
+    width:64px; height:64px; border-radius:50%;
+    border:2px solid var(--signal);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald', sans-serif;
+    font-weight:700; font-size:16px; letter-spacing:0.05em;
+    color:var(--signal);
+    flex-shrink:0;
+    transform:rotate(-8deg);
+  }
+  .hero-inner{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:32px;
+    padding-top:44px;
+    flex-wrap:wrap;
+  }
+  .hero-text h1{
+    font-size:clamp(38px, 6vw, 62px);
+    line-height:1.02;
+    font-weight:700;
+  }
+  .hero-role{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--signal);
+    font-size:14px;
+    letter-spacing:0.18em;
+    margin-top:14px;
+    text-transform:uppercase;
+  }
+  .hero-profile{
+    max-width:560px;
+    margin-top:20px;
+    color:#C9CDD1;
+    font-size:15.5px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:28px;
+  }
+  .tag-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:9px 14px;
+    border:1px solid rgba(237,238,233,0.35);
+    border-radius:2px;
+    color:var(--paper);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .2s, background .2s;
+  }
+  .tag-chip:hover{border-color:var(--signal); background:rgba(232,98,44,0.12);}
+  .tag-chip .dot{width:6px; height:6px; background:var(--signal); border-radius:50%;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:64px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    color:var(--signal);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:1px; background:var(--signal);
+  }
+  h2.section-title{
+    font-size:clamp(24px,3.4vw,32px);
+    margin-bottom:34px;
+  }
+
+  /* ---------- CAPABILITIES ---------- */
+  .cap-groups{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .cap-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:22px 20px;
+  }
+  .cap-card h3{
+    font-size:14px;
+    letter-spacing:0.08em;
+    color:var(--ink);
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .cap-card h3::before{
+    content:'';
+    width:8px; height:8px;
+    background:var(--signal);
+  }
+  .cap-list{list-style:none;}
+  .cap-list li{
+    font-size:14.5px;
+    color:var(--steel);
+    padding:6px 0;
+    border-top:1px dashed var(--line);
+  }
+  .cap-list li:first-child{border-top:none;}
+
+  /* ---------- EXPERIENCE ROUTE ---------- */
+  .route{
+    position:relative;
+    padding-left:34px;
+  }
+  .route::before{
+    content:'';
+    position:absolute; left:6px; top:6px; bottom:6px;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, var(--steel) 0 6px, transparent 6px 12px);
+  }
+  .stop{
+    position:relative;
+    margin-bottom:38px;
+  }
+  .stop:last-child{margin-bottom:0;}
+  .stop::before{
+    content:'';
+    position:absolute; left:-34px; top:4px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--signal);
+  }
+  .stop.current::before{
+    background:var(--signal);
+  }
+  .stop-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:12px;
+    margin-bottom:8px;
+  }
+  .stop-role{font-size:19px; font-family:'Oswald',sans-serif; font-weight:600;}
+  .stop-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--signal);
+    background:var(--signal-dim);
+    padding:3px 9px;
+    border-radius:2px;
+  }
+  .stop-current-flag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ok);
+    border:1px solid var(--ok);
+    padding:2px 8px;
+    border-radius:2px;
+    letter-spacing:0.08em;
+  }
+  .stop-org{
+    font-size:14px; color:var(--steel); margin-bottom:12px;
+  }
+  .stop ul{list-style:none;}
+  .stop ul li{
+    font-size:14.5px;
+    padding-left:18px;
+    position:relative;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .stop ul li::before{
+    content:'—';
+    position:absolute; left:0; color:var(--steel);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  }
+  .edu-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:22px 20px;
+    border-left:3px solid var(--signal);
+  }
+  .edu-card .edu-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--steel); margin-bottom:8px;
+  }
+  .edu-card h3{font-size:16px; margin-bottom:6px; text-transform:none; letter-spacing:0;}
+  .edu-card p{font-size:13.5px; color:var(--steel);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:var(--paper);
+    padding:56px 0 34px;
+  }
+  footer h2{
+    font-size:clamp(26px,4vw,36px);
+    max-width:520px;
+    margin-bottom:22px;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  .footer-contacts{display:flex; flex-direction:column; gap:10px;}
+  .footer-contacts a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; text-decoration:none; color:var(--paper);
+    border-bottom:1px solid rgba(237,238,233,0.3);
+    padding-bottom:2px;
+    width:fit-content;
+  }
+  .footer-contacts a:hover{border-color:var(--signal); color:var(--signal);}
+  .footer-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:#8A929A;
+    margin-top:40px;
+    border-top:1px solid rgba(237,238,233,0.15);
+    padding-top:18px;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.show{opacity:1; transform:none;}
+
+  @media (max-width:760px){
+    .cap-groups{grid-template-columns:1fr;}
+    .edu-grid{grid-template-columns:1fr;}
+    .hero-inner{align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+  :focus-visible{outline:2px solid var(--signal); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="manifest">
+  <div class="wrap">
+    <div class="manifest-top">
+      <span>OPERATIONS MANIFEST · FILE NO. 2026-CJP</span>
+      <span>QUEZON CITY, PH</span>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Christopher Jon<br>Ponciano</h1>
+        <div class="hero-role">Operations Manager · Procurement · Logistics · QA</div>
+        <p class="hero-profile">
+          I run operations end to end — from procurement and inventory to quality control and customer delivery. My work is building the systems, SOPs, and supplier relationships that let a business scale without breaking.
+        </p>
+        <div class="contact-row">
+          <a class="tag-chip" href="tel:+639534032259"><span class="dot"></span>+63 953 403 2259</a>
+          <a class="tag-chip" href="mailto:Christopherjonponciano@gmail.com"><span class="dot"></span>Christopherjonponciano@gmail.com</a>
+        </div>
+      </div>
+      <div class="badge-seal">CJP</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">Core capabilities</div>
+    <h2 class="section-title">What I bring to an operation</h2>
+    <div class="cap-groups">
+      <div class="cap-card">
+        <h3>Operations</h3>
+        <ul class="cap-list">
+          <li>Operations management</li>
+          <li>Procurement &amp; purchasing</li>
+          <li>Inventory management</li>
+          <li>SOP development</li>
+        </ul>
+      </div>
+      <div class="cap-card">
+        <h3>Quality &amp; sales</h3>
+        <ul class="cap-list">
+          <li>Quality assurance &amp; control</li>
+          <li>Sales operations</li>
+          <li>Order fulfillment</li>
+          <li>Supplier &amp; logistics relations</li>
+        </ul>
+      </div>
+      <div class="cap-card">
+        <h3>People &amp; tools</h3>
+        <ul class="cap-list">
+          <li>Leadership</li>
+          <li>Problem solving</li>
+          <li>Time management</li>
+          <li>Microsoft Office</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">Track record</div>
+    <h2 class="section-title">Work experience</h2>
+    <div class="route">
+
+      <div class="stop current">
+        <div class="stop-head">
+          <span class="stop-role">Founder / Operations Manager</span>
+          <span class="stop-date">JUN 2019 – MAR 2026</span>
+          <span class="stop-current-flag">CURRENT</span>
+        </div>
+        <div class="stop-org">iKonnekt — Consumer Electronics Retailer</div>
+        <ul>
+          <li>Managed daily business operations from procurement to customer delivery</li>
+          <li>Developed and implemented SOPs to improve efficiency and consistency</li>
+          <li>Oversaw procurement, inventory management, quality control, and logistics</li>
+          <li>Built and maintained relationships with suppliers and logistics partners</li>
+          <li>Managed online sales, customer service, and order fulfillment</li>
+          <li>Monitored business performance and implemented process improvements</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head">
+          <span class="stop-role">Customer Service Representative</span>
+          <span class="stop-date">JAN – DEC 2022</span>
+        </div>
+        <div class="stop-org">VXI Quezon City — AT&amp;T Account</div>
+        <ul>
+          <li>Assisted customers considering service cancellation by identifying needs and offering retention solutions</li>
+          <li>Resolved billing, account, and service concerns to improve satisfaction and loyalty</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head">
+          <span class="stop-role">Customer Service Representative</span>
+          <span class="stop-date">JAN – DEC 2021</span>
+        </div>
+        <div class="stop-org">Teleperformance — Healthcare Account</div>
+        <ul>
+          <li>Assisted members with healthcare benefits, claims, and account inquiries</li>
+          <li>Resolved customer concerns while ensuring accurate, confidential handling of information</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head">
+          <span class="stop-role">Customer Service Representative</span>
+          <span class="stop-date">JAN – JUL 2017</span>
+        </div>
+        <div class="stop-org">Interglobe Technologies — Travel Account</div>
+        <ul>
+          <li>Assisted customers with flight bookings, ticket changes, and travel inquiries</li>
+          <li>Processed reservations using the Amadeus Global Distribution System (GDS)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">Credentials</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-date mono">2022 – 2026</div>
+        <h3>Bachelor of Science in Business Administration</h3>
+        <p>Major in Operations Management — Our Lady of Fatima University</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-date mono">2016 – 2019</div>
+        <h3>Bachelor of Science in Civil Engineering</h3>
+        <p>Pamantasan Lungsod ng Valenzuela</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <h2>Ready to put a working system behind your operations?</h2>
+      <div class="footer-contacts">
+        <a href="tel:+639534032259">+63 953 403 2259</a>
+        <a href="mailto:Christopherjonponciano@gmail.com">Christopherjonponciano@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-note">CHRISTOPHER JON PONCIANO · OPERATIONS MANAGER · QUEZON CITY, PHILIPPINES</div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  items.forEach(i=>io.observe(i));
+</script>
+
+</body>
+</html>
